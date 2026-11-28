@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F8FB" />
+    <title>Session report · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/report.css" />
+    <script type="module" src="/static/pages/js/report.js"></script>
+  </head>
+  <body class="report">
+    <a class="visually-hidden" href="#report-body">Skip to report</a>
+    <main class="report__main">
+      <a class="back-link" href="/lecturer" id="back-link">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+          <use href="/static/shared/icons.svg#i-arrow-left"></use>
+        </svg>
+        Dashboard
+      </a>
+      <div id="report-body"></div>
+    </main>
+
+    <div class="modal" id="remove-modal" hidden role="dialog" aria-modal="true" aria-labelledby="remove-title">
+      <button class="modal__backdrop" type="button" data-remove-close tabindex="-1" aria-label="Close dialog"></button>
+      <div class="modal__panel" role="document">
+        <h2 class="modal__title" id="remove-title">Remove this check-in?</h2>
+        <p class="modal__text">The student will no longer count as present. This is recorded in the session history.</p>
+        <form id="remove-form" novalidate>
+          <div class="modal__fields">
+            <div class="field">
+              <label class="field__label" for="remove-reason">Reason</label>
+              <textarea class="textarea" id="remove-reason" rows="3" required placeholder="e.g. Marked the wrong student"></textarea>
+              <p class="field__error" id="remove-error" hidden></p>
+            </div>
+          </div>
+          <div class="modal__actions">
+            <button class="btn btn--secondary" type="button" data-remove-close>Cancel</button>
+            <button class="btn btn--danger-solid" type="submit" id="remove-submit">Remove check-in</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="mark-modal" hidden role="dialog" aria-modal="true" aria-labelledby="mark-title">
+      <button class="modal__backdrop" type="button" data-close tabindex="-1" aria-label="Close dialog"></button>
+      <div class="modal__panel" role="document">
+        <h2 class="modal__title" id="mark-title">Mark someone present</h2>
+        <p class="modal__text">Use this when a student was in class but couldn’t check in.</p>
+        <form id="mark-form" class="mark-form" novalidate>
+          <div class="modal__fields">
+            <div class="field" id="student-field">
+              <label class="field__label" for="student-search">Student</label>
+              <div class="combobox">
+                <input
+                  class="input"
+                  id="student-search"
+                  type="text"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="student-list"
+                  aria-autocomplete="list"
+                  autocomplete="off"
+                  placeholder="Search name or matric number"
+                />
+                <ul class="combobox__list" id="student-list" role="listbox" aria-label="Students" hidden></ul>
+              </div>
+              <p class="field__hint">Only students on this course roster.</p>
+              <p class="field__error" id="student-error" hidden></p>
+            </div>
+            <div class="field" id="reason-field">
+              <label class="field__label" for="reason">Reason</label>
+              <textarea
+                class="textarea"
+                id="reason"
+                name="reason"
+                rows="3"
+                placeholder="e.g. Phone died at the door"
+                required
+              ></textarea>
+              <p class="field__hint">Shown in the report so the record explains itself.</p>
+              <p class="field__error" id="reason-error" hidden></p>
+            </div>
+          </div>
+          <div class="modal__actions">
+            <button class="btn btn--secondary" type="button" data-close>Cancel</button>
+            <button class="btn btn--primary" type="submit" id="mark-submit">Mark present</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

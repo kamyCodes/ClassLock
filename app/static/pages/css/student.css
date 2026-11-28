@@ -1,0 +1,347 @@
+/* Student home — mobile-first, 480px content column. */
+
+.stu {
+  min-height: 100dvh;
+  background: var(--bg);
+  padding-bottom: 48px;
+}
+
+.stu__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .stu__header {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.stu__header-inner {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stu__account {
+  position: relative;
+}
+
+.stu__account-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px 4px 4px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stu__account-button:hover {
+  border-color: var(--teal-300);
+}
+
+.stu__account-name {
+  max-width: 108px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stu__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 248px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+  padding: 8px;
+  z-index: 30;
+}
+
+.stu__menu-head {
+  padding: 10px 10px 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+
+.stu__menu-name {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.stu__menu-meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+}
+
+.stu__menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.stu__menu button:hover {
+  background: var(--surface-2);
+}
+
+.stu__main {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 20px 0;
+}
+
+.stu__greeting {
+  font-size: clamp(1.5rem, 6.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.stu__date {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: 2px;
+}
+
+.stu__tabs {
+  margin-top: 20px;
+}
+
+.stu__tabs .segmented {
+  width: 100%;
+}
+
+.stu__tabs .segmented__option {
+  flex: 1;
+  min-height: 44px;
+}
+
+.stu__panel {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.stu__section-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Course card */
+.course-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.course-card__body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.course-card__code {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  color: var(--teal-ink);
+}
+
+.course-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.course-card__meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.meter {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal-400), var(--teal-300));
+}
+
+/* History */
+.history-list {
+  display: grid;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.history-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-row:last-child {
+  border-bottom: 0;
+}
+
+.history-row__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--success-bg);
+  color: var(--success);
+  flex: none;
+}
+
+.history-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-row__title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-row__meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.history-row__when {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: right;
+  flex: none;
+}
+
+.history-row__when strong {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* How it works */
+.how {
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.how__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.how__step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.how__num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--teal-050);
+  border: 1px solid #c5e6e9;
+  color: var(--teal-600);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+}
+
+.how__step-title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.how__step-body {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.stu__skeleton {
+  display: grid;
+  gap: 12px;
+}
+
+.stu__alert {
+  margin-top: 16px;
+}
+
+@media (min-width: 480px) {
+  .stu__header-inner {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+}

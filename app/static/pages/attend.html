@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F1522" />
+    <title>Mark attendance · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/attend.css" />
+    <script type="module" src="/static/pages/js/attend.js"></script>
+  </head>
+  <body class="attend">
+    <a class="visually-hidden" href="#attend-body">Skip to attendance</a>
+    <header class="attend__header">
+      <div class="attend__header-inner">
+        <a class="logo logo--on-dark" href="/student" aria-label="ClassLock" id="attend-logo">
+          <svg class="logo__mark" aria-hidden="true" focusable="false">
+            <use href="/static/shared/icons.svg#i-logo"></use>
+          </svg>
+          <span class="logo__word">ClassLock</span>
+        </a>
+        <div class="attend__identity" id="identity" hidden></div>
+      </div>
+    </header>
+
+    <main class="attend__main" id="attend-body" aria-live="polite"></main>
+
+    <footer class="attend__footer" id="attend-footer" hidden></footer>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A1220" />
+    <title>Projector · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/projector.css" />
+    <script type="module" src="/static/pages/js/session.js"></script>
+  </head>
+  <body class="proj" data-theme="dark">
+    <header class="proj__header">
+      <a class="proj__exit" href="/lecturer" id="exit-link">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+          <use href="/static/shared/icons.svg#i-arrow-left"></use>
+        </svg>
+        Exit
+      </a>
+      <div class="proj__title">
+        <svg class="logo__mark" aria-hidden="true" focusable="false">
+          <use href="/static/shared/icons.svg#i-logo"></use>
+        </svg>
+        <strong id="course-code">—</strong>
+        <span aria-hidden="true">·</span>
+        <span id="course-title"></span>
+      </div>
+      <div class="proj__actions">
+        <button class="btn btn--ghost btn--sm proj__extend" id="extend-button" type="button" hidden>
+          +5 min
+        </button>
+        <a class="proj__rejected" id="rejected-link" href="#" target="_blank" rel="noopener" hidden>0 rejected</a>
+        <span class="proj__closes" id="closes-wrap">Closes in <strong id="closes-clock">--:--</strong></span>
+        <button class="btn btn--danger btn--sm proj__close" id="close-button" type="button">Close attendance</button>
+      </div>
+    </header>
+
+    <div class="proj__connection" id="connection" role="status" hidden>
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+        <use href="/static/shared/icons.svg#i-refresh"></use>
+      </svg>
+      <span>Connection lost. Retrying…</span>
+    </div>
+
+    <main class="proj__main" id="main">
+      <section class="proj__left" aria-label="Attendance code">
+        <p class="proj__label">Enter this code</p>
+        <div class="proj__code" id="code-tiles">
+          <div class="proj__tile"><span class="proj__digit">—</span></div>
+          <div class="proj__tile"><span class="proj__digit">—</span></div>
+          <div class="proj__tile"><span class="proj__digit">—</span></div>
+          <div class="proj__tile"><span class="proj__digit">—</span></div>
+        </div>
+        <div class="countdown countdown--dark proj__countdown" id="code-countdown">
+          <div class="countdown__meta">
+            <span id="changes-label">Changes in —s</span>
+          </div>
+          <div class="countdown__track"><div class="countdown__fill" id="code-fill" style="width: 0%"></div></div>
+        </div>
+        <p class="proj__instructions">
+          Connect to the classroom Wi-Fi, scan the QR code, sign in, then enter this code.
+        </p>
+        <div class="proj__checked">
+          <div class="proj__count" id="checked-count">0</div>
+          <div class="proj__count-meta">
+            <strong>Checked in</strong>
+            <span id="of-enrolled">of 0 enrolled</span>
+            <div class="proj__progress"><span id="checked-fill" style="width: 0%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proj__right" aria-label="Join and check-ins">
+        <div class="proj__qr-wrap">
+          <span class="proj__corner proj__corner--tl" aria-hidden="true"></span>
+          <span class="proj__corner proj__corner--tr" aria-hidden="true"></span>
+          <span class="proj__corner proj__corner--bl" aria-hidden="true"></span>
+          <span class="proj__corner proj__corner--br" aria-hidden="true"></span>
+          <div class="proj__qr" id="qr" role="img" aria-label="QR code to open the attendance page"></div>
+        </div>
+        <p class="proj__or">Or open</p>
+        <p class="proj__url" id="attend-url">—</p>
+
+        <div class="proj__names" id="names-card">
+          <div class="proj__names-head">
+            <span>Newest first</span>
+            <button class="proj__names-toggle" id="names-toggle" type="button" aria-pressed="false">
+              Hide names
+            </button>
+          </div>
+          <div class="proj__names-list" id="names-list"></div>
+          <p class="proj__more" id="names-more" hidden></p>
+        </div>
+      </section>
+    </main>
+
+    <section class="proj__closed" id="closed" hidden aria-live="polite">
+      <h1 class="proj__closed-title">Attendance closed</h1>
+      <div class="proj__closed-row">
+        <div class="proj__closed-number" id="closed-count">0</div>
+        <div class="proj__closed-meta">
+          <div>checked in</div>
+          <div id="closed-of">of 0 enrolled</div>
+        </div>
+      </div>
+      <div class="proj__closed-actions">
+        <button class="btn btn--secondary" id="reopen-button" type="button">Reopen session</button>
+        <a class="btn btn--primary" id="export-button" href="#" download>Export CSV</a>
+        <a class="btn btn--secondary" id="report-button" href="#">View report</a>
+        <a class="btn btn--ghost" href="/lecturer" id="dashboard-button">Back to dashboard</a>
+      </div>
+    </section>
+
+    <div class="modal" id="close-modal" hidden role="dialog" aria-modal="true" aria-labelledby="close-title">
+      <button class="modal__backdrop" type="button" data-close tabindex="-1" aria-label="Close dialog"></button>
+      <div class="modal__panel" role="document">
+        <h2 class="modal__title" id="close-title">Close attendance?</h2>
+        <p class="modal__text" id="close-text"></p>
+        <form id="close-form">
+          <div class="modal__fields">
+            <div class="field">
+              <label class="field__label" for="head-count">
+                How many people are in the room? <span class="optional">(Optional)</span>
+              </label>
+              <input
+                class="input"
+                id="head-count"
+                name="head_count"
+                type="number"
+                min="0"
+                max="1000"
+                inputmode="numeric"
+                placeholder="e.g. 45"
+              />
+              <p class="field__hint">Used to flag gaps in the report.</p>
+            </div>
+          </div>
+          <div class="modal__actions">
+            <button class="btn btn--secondary" type="button" data-close>No, keep it open</button>
+            <button class="btn btn--danger-solid" type="submit" id="confirm-close">Yes, close attendance</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

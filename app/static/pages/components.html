@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component sheet · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <style>
+      .gallery {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+      .gallery__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+      }
+      .gallery__title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      .gallery__note {
+        color: var(--muted);
+        font-size: 0.875rem;
+        margin-top: 4px;
+      }
+      .gallery__section {
+        margin-top: 36px;
+      }
+      .gallery__section-title {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .gallery__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 14px;
+      }
+      .specimen {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        display: grid;
+        gap: 10px;
+        align-content: start;
+        min-width: 0;
+      }
+      .specimen__caption {
+        font-size: 0.75rem;
+        color: var(--muted);
+        font-family: var(--font-mono);
+      }
+      .specimen--wide {
+        grid-column: span 2;
+      }
+      .specimen--dark {
+        background: #0d1728;
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+      .gallery .code-entry.is-focus .code-cell.is-active {
+        border-color: var(--teal-400);
+        box-shadow: var(--shadow-focus);
+      }
+      .gallery .code-entry.is-error .code-cell {
+        border-color: #d9a441;
+        background: #fff7e8;
+      }
+      .gallery__sheet-frame {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        height: 300px;
+      }
+      .gallery__sheet-frame .modal {
+        position: absolute;
+        z-index: 1;
+      }
+      .gallery__modal-inline {
+        position: static;
+        padding: 0;
+      }
+      .gallery__modal-inline .modal__backdrop {
+        display: none;
+      }
+      .gallery__modal-inline .modal__panel {
+        box-shadow: var(--shadow-card);
+        animation: none;
+        max-height: none;
+      }
+      .gallery__toast-frame {
+        position: relative;
+        min-height: 84px;
+      }
+      .gallery__toast-frame .toast-region {
+        position: static;
+        transform: none;
+        width: 100%;
+      }
+      .gallery__row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .gallery__ticket {
+        max-width: 340px;
+      }
+      @media (max-width: 640px) {
+        .specimen--wide {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="gallery">
+      <header class="gallery__head">
+        <div>
+          <h1 class="gallery__title">Component sheet</h1>
+          <p class="gallery__note">Reference only. Every component in its states, built from tokens.css.</p>
+        </div>
+        <a class="logo logo--sm" href="/login">
+          <svg class="logo__mark" aria-hidden="true" focusable="false">
+            <use href="/static/shared/icons.svg#i-logo"></use>
+          </svg>
+          <span class="logo__word">ClassLock</span>
+        </a>
+      </header>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Buttons</h2>
+        <div class="gallery__grid">
+          <div class="specimen">
+            <button class="btn btn--primary" type="button">Mark me present</button>
+            <span class="specimen__caption">primary / default</span>
+          </div>
+          <div class="specimen">
+            <button class="btn btn--secondary" type="button">View report</button>
+            <span class="specimen__caption">secondary</span>
+          </div>
+          <div class="specimen">
+            <button class="btn btn--ghost" type="button">Back to dashboard</button>
+            <span class="specimen__caption">ghost</span>
+          </div>
+          <div class="specimen">
+            <button class="btn btn--danger" type="button">Close attendance</button>
+            <span class="specimen__caption">destructive outline</span>
+          </div>
+          <div class="specimen">
+            <button class="btn btn--primary" type="button" aria-busy="true">
+              <span class="btn__spinner" aria-hidden="true"></span><span>Marking you present…</span>
+            </button>
+            <span class="specimen__caption">primary / loading</span>
+          </div>
+          <div class="specimen">
+            <button class="btn btn--primary" type="button" disabled>Mark me present</button>
+            <span class="specimen__caption">primary / disabled</span>
+          </div>
+          <div class="specimen gallery__row">
+            <button class="btn btn--primary btn--sm" type="button">Small</button>
+            <button class="btn btn--primary" type="button">Default</button>
+            <button class="btn btn--primary btn--lg" type="button">Large</button>
+            <span class="specimen__caption">sizes</span>
+          </div>
+          <div class="specimen">
+            <button class="btn btn--danger-solid btn--block" type="button">Yes, close attendance</button>
+            <span class="specimen__caption">destructive solid</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Fields</h2>
+        <div class="gallery__grid">
+          <div class="specimen">
+            <div class="field">
+              <label class="field__label" for="g-input">Course code</label>
+              <input class="input" id="g-input" placeholder="BIO101" />
+              <p class="field__hint">The code your lecturer gave you.</p>
+            </div>
+            <span class="specimen__caption">default</span>
+          </div>
+          <div class="specimen">
+            <div class="field">
+              <label class="field__label" for="g-input-focus">Email or matric number</label>
+              <input class="input" id="g-input-focus" value="ada@school.edu" style="border-color: var(--teal-400); box-shadow: var(--shadow-focus)" />
+            </div>
+            <span class="specimen__caption">focused</span>
+          </div>
+          <div class="specimen">
+            <div class="field has-error">
+              <label class="field__label" for="g-input-error">Matric number</label>
+              <input class="input" id="g-input-error" value="21/01" aria-invalid="true" />
+              <p class="field__error">Check the number on your roster.</p>
+            </div>
+            <span class="specimen__caption">error</span>
+          </div>
+          <div class="specimen">
+            <div class="field">
+              <label class="field__label" for="g-input-disabled">Reason</label>
+              <input class="input" id="g-input-disabled" value="Not editable" disabled />
+            </div>
+            <span class="specimen__caption">disabled</span>
+          </div>
+          <div class="specimen">
+            <div class="field">
+              <label class="field__label" for="g-password">Password</label>
+              <div class="input-group input-group--trailing">
+                <svg class="icon" aria-hidden="true"><use href="/static/shared/icons.svg#i-lock"></use></svg>
+                <input class="input" id="g-password" type="password" value="classlock1234" />
+                <button class="input-group__action" type="button" aria-label="Show password">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="/static/shared/icons.svg#i-eye"></use></svg>
+                </button>
+              </div>
+            </div>
+            <span class="specimen__caption">password with reveal</span>
+          </div>
+          <div class="specimen">
+            <div class="field">
+              <label class="field__label" for="g-textarea">Reason</label>
+              <textarea class="textarea" id="g-textarea" placeholder="e.g. Phone died at the door"></textarea>
+            </div>
+            <span class="specimen__caption">textarea</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Four-cell code input</h2>
+        <div class="gallery__grid">
+          <div class="specimen">
+            <div class="code-entry">
+              <div class="code-entry__cells">
+                <div class="code-cell" data-state="empty"></div>
+                <div class="code-cell" data-state="empty"></div>
+                <div class="code-cell" data-state="empty"></div>
+                <div class="code-cell" data-state="empty"></div>
+              </div>
+            </div>
+            <span class="specimen__caption">empty</span>
+          </div>
+          <div class="specimen">
+            <div class="code-entry">
+              <div class="code-entry__cells">
+                <div class="code-cell" data-state="filled">4</div>
+                <div class="code-cell" data-state="filled">8</div>
+                <div class="code-cell is-active" data-state="empty"></div>
+                <div class="code-cell" data-state="empty"></div>
+              </div>
+            </div>
+            <span class="specimen__caption">partial / focused</span>
+          </div>
+          <div class="specimen">
+            <div class="code-entry">
+              <div class="code-entry__cells">
+                <div class="code-cell" data-state="filled">4</div>
+                <div class="code-cell" data-state="filled">8</div>
+                <div class="code-cell" data-state="filled">2</div>
+                <div class="code-cell" data-state="filled">7</div>
+              </div>
+            </div>
+            <span class="specimen__caption">filled</span>
+          </div>
+          <div class="specimen">
+            <div class="code-entry is-error">
+              <div class="code-entry__cells">
+                <div class="code-cell" data-state="filled">4</div>
+                <div class="code-cell" data-state="filled">8</div>
+                <div class="code-cell" data-state="filled">2</div>
+                <div class="code-cell" data-state="filled">1</div>
+              </div>
+            </div>
+            <span class="specimen__caption">error</span>
+          </div>
+          <div class="specimen">
+            <div class="code-entry">
+              <div class="code-entry__cells">
+                <div class="code-cell" data-state="empty"></div>
+                <div class="code-cell" data-state="empty"></div>
+                <div class="code-cell" data-state="empty"></div>
+                <div class="code-cell" data-state="empty"></div>
+              </div>
+              <p class="specimen__caption" style="margin-top: 8px">One native input overlays the four cells</p>
+            </div>
+            <span class="specimen__caption">accessible input</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Selection controls</h2>
+        <div class="gallery__grid">
+          <div class="specimen">
+            <div class="segmented" role="group" aria-label="Duration">
+              <button class="segmented__option" type="button">Courses</button>
+              <button class="segmented__option is-active" type="button">History</button>
+            </div>
+            <span class="specimen__caption">segmented</span>
+          </div>
+          <div class="specimen specimen--dark">
+            <div class="segmented segmented--dark" role="group" aria-label="Duration">
+              <button class="segmented__option" type="button">5</button>
+              <button class="segmented__option is-active" type="button">10</button>
+              <button class="segmented__option" type="button">15</button>
+              <button class="segmented__option" type="button">Custom</button>
+            </div>
+            <span class="specimen__caption" style="color: rgba(214, 228, 242, 0.5)">segmented / dark</span>
+          </div>
+          <div class="specimen">
+            <div class="choice-list">
+              <button class="choice is-selected" type="button">
+                <span class="choice__body"><span class="choice__code">BIO101</span><span class="choice__title">Introduction to Biology</span></span>
+                <span class="choice__check"><svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-check"></use></svg></span>
+              </button>
+              <button class="choice" type="button">
+                <span class="choice__body"><span class="choice__code">CHM102</span><span class="choice__title">General Chemistry</span></span>
+                <span class="choice__check"><svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-check"></use></svg></span>
+              </button>
+            </div>
+            <span class="specimen__caption">selectable rows</span>
+          </div>
+          <div class="specimen specimen--dark">
+            <div class="choice-list">
+              <button class="choice choice--dark is-selected" type="button">
+                <span class="choice__body"><span class="choice__code">BIO101</span><span class="choice__title">Introduction to Biology</span></span>
+                <span class="choice__check"><svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-check"></use></svg></span>
+              </button>
+              <button class="choice choice--dark" type="button">
+                <span class="choice__body"><span class="choice__code">PHY103</span><span class="choice__title">Mechanics</span></span>
+                <span class="choice__check"><svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-check"></use></svg></span>
+              </button>
+            </div>
+            <span class="specimen__caption" style="color: rgba(214, 228, 242, 0.5)">selectable rows / dark</span>
+          </div>
+          <div class="specimen">
+            <div class="chips">
+              <button class="chip is-active" type="button" aria-pressed="true">All reasons</button>
+              <button class="chip" type="button">Wrong code <span class="chip__count">2</span></button>
+              <button class="chip" type="button">Not enrolled <span class="chip__count">1</span></button>
+            </div>
+            <span class="specimen__caption">filter chips</span>
+          </div>
+          <div class="specimen">
+            <div class="combobox">
+              <input class="input" value="Ada" role="combobox" aria-expanded="true" aria-controls="g-list" />
+              <ul class="combobox__list" id="g-list" role="listbox">
+                <li class="combobox__option" role="option" aria-selected="true"><span>Ada Obi</span><span class="meta">21/0123</span></li>
+                <li class="combobox__option" role="option"><span>Bola Adeyemi</span><span class="meta">21/0456</span></li>
+                <li class="combobox__option" role="option" aria-disabled="true"><span>Chidi Okonkwo</span><span class="meta">Already checked in</span></li>
+              </ul>
+            </div>
+            <span class="specimen__caption">searchable combobox</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Status</h2>
+        <div class="gallery__grid">
+          <div class="specimen gallery__row">
+            <span class="badge badge--success"><span class="badge__dot"></span>Open</span>
+            <span class="badge badge--neutral"><span class="badge__dot"></span>Closed</span>
+            <span class="badge badge--warning"><span class="badge__dot"></span>Wrong code</span>
+            <span class="badge badge--error"><span class="badge__dot"></span>Not enrolled</span>
+            <span class="specimen__caption">badges</span>
+          </div>
+          <div class="specimen">
+            <div class="banner banner--success">
+              <svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-check-circle"></use></svg>
+              <div class="banner__body">Roster updated.</div>
+            </div>
+            <div class="banner banner--warning">
+              <svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-alert-triangle"></use></svg>
+              <div class="banner__body">That code didn’t match. 3 attempts left.</div>
+            </div>
+            <span class="specimen__caption">banners / success + warning</span>
+          </div>
+          <div class="specimen">
+            <div class="banner banner--error">
+              <svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-wifi-off"></use></svg>
+              <div class="banner__body">You’re not on the classroom network.</div>
+            </div>
+            <div class="banner banner--info">
+              <svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-qr"></use></svg>
+              <div class="banner__body">Sign in to mark your attendance.</div>
+            </div>
+            <span class="specimen__caption">banners / error + info</span>
+          </div>
+          <div class="specimen gallery__toast-frame">
+            <div class="toast toast--success">
+              <svg class="icon"><use href="/static/shared/icons.svg#i-check-circle"></use></svg>
+              <span>Bola Adeyemi marked present.</span>
+              <button class="toast__close" type="button" aria-label="Dismiss"><svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-x"></use></svg></button>
+            </div>
+            <span class="specimen__caption">toast</span>
+          </div>
+          <div class="specimen">
+            <div class="countdown">
+              <div class="countdown__meta"><span>Changes in 18s</span></div>
+              <div class="countdown__track"><div class="countdown__fill" style="width: 60%"></div></div>
+            </div>
+            <div class="countdown is-warning">
+              <div class="countdown__meta"><span>Changes in 4s</span></div>
+              <div class="countdown__track"><div class="countdown__fill" style="width: 14%"></div></div>
+            </div>
+            <span class="specimen__caption">countdown bar / warning</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Loading &amp; empty</h2>
+        <div class="gallery__grid">
+          <div class="specimen">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--line"></div>
+            <div class="skeleton skeleton--line" style="width: 78%"></div>
+            <div class="skeleton skeleton--row" style="margin-top: 6px"></div>
+            <span class="specimen__caption">skeletons</span>
+          </div>
+          <div class="specimen">
+            <div class="empty" style="padding: 8px">
+              <div class="empty__disc"><svg class="icon"><use href="/static/shared/icons.svg#i-book"></use></svg></div>
+              <h3 class="empty__title">No courses yet</h3>
+              <p class="empty__text">Your lecturer adds you to a course roster. Once you’re on it, your courses appear here.</p>
+            </div>
+            <span class="specimen__caption">empty state</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Overlays</h2>
+        <div class="gallery__grid">
+          <div class="specimen specimen--wide">
+            <div class="gallery__modal-inline modal">
+              <div class="modal__panel">
+                <h3 class="modal__title">Close attendance for BIO101?</h3>
+                <p class="modal__text">42 students have checked in. Nobody else can check in after this. This can’t be undone.</p>
+                <div class="modal__actions">
+                  <button class="btn btn--secondary btn--sm" type="button">No, keep it open</button>
+                  <button class="btn btn--danger-solid btn--sm" type="button">Yes, close attendance</button>
+                </div>
+              </div>
+            </div>
+            <span class="specimen__caption">modal (light theme)</span>
+          </div>
+          <div class="specimen specimen--wide">
+            <div class="gallery__sheet-frame">
+              <div class="modal modal--sheet" style="position: absolute">
+                <div class="modal__panel" style="position: absolute; bottom: 0">
+                  <h3 class="modal__title">Mark someone present</h3>
+                  <p class="modal__text">Use this when a student was in class but couldn’t check in.</p>
+                  <div class="modal__actions">
+                    <button class="btn btn--secondary btn--sm" type="button">Cancel</button>
+                    <button class="btn btn--primary btn--sm" type="button">Mark present</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="specimen__caption">bottom sheet (mobile)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Data display</h2>
+        <div class="gallery__grid">
+          <div class="specimen specimen--wide">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Time</th><th>Student</th><th>IP address</th><th>Reason</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>8:02 AM</td>
+                    <td class="table__muted">Not signed in</td>
+                    <td class="table__mono">102.89.34.17</td>
+                    <td><span class="report__reason report__reason--error" style="display: inline-flex">Not on classroom network</span></td>
+                  </tr>
+                  <tr>
+                    <td>8:03 AM</td>
+                    <td class="table__name">Emeka Nwosu</td>
+                    <td class="table__mono">192.168.10.23</td>
+                    <td><span class="report__reason report__reason--warning" style="display: inline-flex">Wrong code</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="specimen__caption">table</span>
+          </div>
+          <div class="specimen">
+            <div class="table-wrap">
+              <table class="table table--stacked" style="font-size: 0.8125rem">
+                <tbody>
+                  <tr>
+                    <td data-label="Time">8:03 AM</td>
+                    <td data-label="Student">Emeka Nwosu</td>
+                    <td data-label="Reason">Wrong code</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="specimen__caption">stacked table row</span>
+          </div>
+          <div class="specimen">
+            <div class="stat">
+              <span class="stat__label">Sessions this week</span>
+              <span class="stat__value">6</span>
+            </div>
+            <span class="specimen__caption">stat tile</span>
+          </div>
+          <div class="specimen gallery__row" style="justify-content: center">
+            <div class="ring" style="--pct: 88"><span class="ring__label">88%</span></div>
+            <span class="specimen__caption">attendance ring</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery__section">
+        <h2 class="gallery__section-title">Signature surfaces</h2>
+        <div class="gallery__grid">
+          <div class="specimen" style="justify-items: center">
+            <div class="disc disc--error">
+              <span class="disc__ring disc__ring--outer"></span>
+              <span class="disc__ring disc__ring--inner"></span>
+              <span class="disc__core"><svg class="icon"><use href="/static/shared/icons.svg#i-wifi-off"></use></svg></span>
+            </div>
+            <span class="specimen__caption">rejected disc with rings</span>
+          </div>
+          <div class="specimen" style="justify-items: center">
+            <div class="disc disc--success" style="--disc-size: 180px">
+              <span class="disc__ring disc__ring--outer"></span>
+              <span class="disc__ring disc__ring--inner"></span>
+              <span class="disc__core"><svg class="icon"><use href="/static/shared/icons.svg#i-check"></use></svg></span>
+            </div>
+            <span class="specimen__caption">success disc</span>
+          </div>
+          <div class="specimen gallery__ticket">
+            <article class="ticket">
+              <div class="ticket__head">
+                <div class="disc disc--success" style="--disc-size: 120px; margin-bottom: 10px">
+                  <span class="disc__ring disc__ring--outer"></span>
+                  <span class="disc__ring disc__ring--inner"></span>
+                  <span class="disc__core"><svg class="icon"><use href="/static/shared/icons.svg#i-check"></use></svg></span>
+                </div>
+                <h3 class="ticket__title">You’re marked present</h3>
+              </div>
+              <div class="ticket__perf"></div>
+              <div class="ticket__body">
+                <div class="ticket__row"><span class="ticket__label">Course</span><div class="ticket__value"><strong>BIO101</strong><span>Introduction to Biology</span></div></div>
+                <div class="ticket__row"><span class="ticket__label">Time</span><div class="ticket__value"><strong>8:04 AM</strong><span>Wed 18 Nov 2026</span></div></div>
+                <div class="ticket__row"><span class="ticket__label">Student</span><div class="ticket__value"><strong>Ada Obi</strong><span>21/0123</span></div></div>
+                <span class="ticket__chip"><svg class="icon icon--sm"><use href="/static/shared/icons.svg#i-lock"></use></svg>Verified on classroom network</span>
+              </div>
+            </article>
+            <span class="specimen__caption">ticket success card</span>
+          </div>
+          <div class="specimen specimen--dark">
+            <div class="glass" style="padding: 18px">
+              <p style="color: #eef4fa; font-weight: 600">Glass panel</p>
+              <p style="color: rgba(214, 228, 242, 0.6); font-size: 13px">Backdrop blur with a solid translucent fallback.</p>
+            </div>
+            <span class="specimen__caption" style="color: rgba(214, 228, 242, 0.5)">glass panel</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

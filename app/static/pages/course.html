@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F8FB" />
+    <title>Course roster · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/lecturer.css" />
+    <link rel="stylesheet" href="/static/pages/css/course.css" />
+    <script type="module" src="/static/pages/js/course.js"></script>
+  </head>
+  <body class="lec">
+    <a class="visually-hidden" href="#course-main">Skip to content</a>
+    <div class="lec__shell">
+      <aside class="lec__sidebar">
+        <a class="logo logo--on-dark lec__logo" href="/lecturer" aria-label="ClassLock dashboard">
+          <svg class="logo__mark" aria-hidden="true" focusable="false">
+            <use href="/static/shared/icons.svg#i-logo"></use>
+          </svg>
+          <span class="logo__word">ClassLock</span>
+        </a>
+        <nav class="lec__nav" aria-label="Main">
+          <a class="lec__nav-item" href="/lecturer">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/static/shared/icons.svg#i-dashboard"></use>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="lec__nav-item is-active" href="/lecturer/course" aria-current="page">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/static/shared/icons.svg#i-book"></use>
+            </svg>
+            <span>Courses</span>
+          </a>
+        </nav>
+        <div class="lec__account">
+          <button class="lec__account-chip" id="account-button" type="button" aria-expanded="false" aria-controls="account-menu" aria-haspopup="true">
+            <span class="avatar avatar--dark" id="account-avatar" aria-hidden="true">CO</span>
+            <span class="meta">
+              <span class="lec__account-name" id="account-name">Lecturer</span>
+              <span class="lec__account-role">Lecturer</span>
+            </span>
+          </button>
+          <div class="lec__account-menu" id="account-menu" hidden>
+            <button type="button" id="sign-out">
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                <use href="/static/shared/icons.svg#i-log-out"></use>
+              </svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lec__content">
+        <main class="lec__main" id="course-main">
+          <a class="back-link" href="/lecturer" id="back-link">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+              <use href="/static/shared/icons.svg#i-arrow-left"></use>
+            </svg>
+            Dashboard
+          </a>
+
+          <div class="course-head">
+            <div>
+              <p class="course-code" id="course-code">Course</p>
+              <h1 class="course-title" id="course-title">Course roster</h1>
+              <p class="course-meta" id="course-meta"></p>
+            </div>
+            <button class="btn btn--secondary" id="template-button" type="button">
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                <use href="/static/shared/icons.svg#i-download"></use>
+              </svg>
+              Download template
+            </button>
+          </div>
+
+          <div class="lec__alert" id="alert" hidden></div>
+
+          <section class="upload-card" aria-labelledby="upload-title">
+            <h2 class="upload-card__heading" id="upload-title">Upload the class roster</h2>
+            <p class="upload-card__body">A CSV with two columns: matric number, then full name.</p>
+
+            <div
+              class="dropzone"
+              id="dropzone"
+              role="button"
+              tabindex="0"
+              aria-describedby="dropzone-hint"
+            >
+              <span class="dropzone__disc" aria-hidden="true">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/static/shared/icons.svg#i-upload"></use>
+                </svg>
+              </span>
+              <span class="dropzone__title">Drop your roster here</span>
+              <span class="dropzone__hint" id="dropzone-hint">or choose a file — CSV, up to 1,000 rows</span>
+              <span class="btn btn--secondary btn--sm dropzone__cta">Choose CSV file</span>
+              <input type="file" id="file-input" accept=".csv,text/csv" hidden />
+            </div>
+
+            <div id="chosen" hidden></div>
+            <div id="result" hidden aria-live="polite"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

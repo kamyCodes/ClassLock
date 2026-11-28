@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1220" />
+    <title>Create your account · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/auth.css" />
+    <script type="module" src="/static/pages/js/register.js"></script>
+  </head>
+  <body class="auth" data-theme="dark">
+    <a class="visually-hidden" href="#register-form">Skip to form</a>
+    <div class="auth__bg" aria-hidden="true"></div>
+    <main class="auth__shell">
+      <section class="auth__hero" aria-label="ClassLock">
+        <a class="logo logo--on-dark" href="/login" aria-label="ClassLock">
+          <svg class="logo__mark" aria-hidden="true" focusable="false">
+            <use href="/static/shared/icons.svg#i-logo"></use>
+          </svg>
+          <span class="logo__word">ClassLock</span>
+        </a>
+        <div class="auth__brand">
+          <h1 class="auth__wordmark">ClassLock</h1>
+          <p class="auth__tagline">Presence before permission.</p>
+          <p class="auth__support">One account, tied to the course roster your lecturer uploaded.</p>
+          <p class="auth__meta">Classroom Wi-Fi only · Works offline</p>
+        </div>
+      </section>
+
+      <section class="auth__panel" aria-label="Create your account">
+        <div class="auth__card" id="register-card">
+          <h2 class="auth__title">Create your account</h2>
+          <p class="auth__subtitle">Use the name and matric number on your course roster.</p>
+          <div class="auth__notice" id="alert" hidden></div>
+
+          <form class="auth__form" id="register-form" method="post" action="/register">
+            <div class="field">
+              <label class="field__label" for="course-code">Course code</label>
+              <input
+                class="input"
+                id="course-code"
+                name="course_code"
+                type="text"
+                autocapitalize="characters"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="BIO101"
+                required
+              />
+              <p class="field__hint">The code your lecturer gave you.</p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="full-name">Full name</label>
+              <input
+                class="input"
+                id="full-name"
+                name="full_name"
+                type="text"
+                autocomplete="name"
+                placeholder="Ada Obi"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="matric">Matric number</label>
+              <input
+                class="input"
+                id="matric"
+                name="matric_no"
+                type="text"
+                autocapitalize="characters"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="21/0123"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="register-password">Password</label>
+              <div class="input-group input-group--trailing">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/static/shared/icons.svg#i-lock"></use>
+                </svg>
+                <input
+                  class="input"
+                  id="register-password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  placeholder="At least 8 characters"
+                  required
+                />
+                <button
+                  class="input-group__action"
+                  id="toggle-password"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Show password"
+                  aria-controls="register-password"
+                >
+                  <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                    <use href="/static/shared/icons.svg#i-eye"></use>
+                  </svg>
+                </button>
+              </div>
+              <p class="field__hint">At least 8 characters, with a letter and a number.</p>
+            </div>
+
+            <button class="btn btn--primary btn--block" id="register-submit" type="submit">
+              Create account
+            </button>
+          </form>
+
+          <p class="auth__switch">
+            Already have an account? <a href="/login" id="login-link">Sign in</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

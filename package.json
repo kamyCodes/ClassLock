@@ -1,0 +1,18 @@
+{
+  "name": "classlock",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ClassLock LAN attendance UI (static, no build step) plus development-only QA tooling.",
+  "scripts": {
+    "qa": "node scripts/qa_screenshots.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "@fontsource/sora": "^5.1.0",
+    "playwright": "^1.49.1"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
+}

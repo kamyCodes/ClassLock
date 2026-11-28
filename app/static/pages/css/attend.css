@@ -1,0 +1,340 @@
+/* Attend — dark classroom header, light form, pinned thumb-zone action. */
+
+.attend {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.attend__header {
+  position: relative;
+  background: radial-gradient(120% 140% at 88% -30%, rgba(18, 146, 157, 0.38), transparent 58%),
+    linear-gradient(160deg, #0d1728 0%, #14203a 100%);
+  color: #eef4fa;
+  padding: 20px 20px 18px;
+  overflow: hidden;
+}
+
+/* Result frames sit on the light page with a plain logo header (designs 3/4). */
+.attend.is-light-header .attend__header {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 22px 20px 10px;
+  overflow: visible;
+}
+
+.attend.is-light-header .attend__header::after {
+  display: none;
+}
+
+.attend.is-light-header .attend__main {
+  padding-top: 6px;
+}
+
+.attend.is-light-header .attend__identity {
+  display: none;
+}
+
+.attend__header::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 42px);
+  opacity: 0.7;
+  pointer-events: none;
+  mask-image: radial-gradient(circle, #000 20%, transparent 72%);
+}
+
+.attend__header-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.attend__identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(220, 233, 244, 0.78);
+  font-size: 0.9375rem;
+  min-height: 54px;
+}
+
+.attend__identity span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.attend__identity strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.attend__notyou {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--teal-300);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 6px 2px;
+  border-radius: 8px;
+}
+
+.attend__notyou:hover {
+  text-decoration: underline;
+}
+
+.attend__main {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 26px 20px 132px;
+}
+
+.attend__course {
+  color: var(--teal-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.attend__title {
+  font-size: clamp(1.75rem, 7.6vw, 2.0625rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--ink);
+  max-width: 16ch;
+}
+
+.attend__hint {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.attend__code {
+  margin-top: 26px;
+}
+
+.attend__inline-alert {
+  margin-top: 16px;
+}
+
+.attend__inline-alert .banner {
+  align-items: flex-start;
+  font-size: 0.9375rem;
+  padding: 14px 16px;
+}
+
+.attend__footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  padding: 14px 20px calc(38px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(246, 248, 251, 0) 0%, var(--bg) 42%);
+}
+
+.attend.is-result .attend__action {
+  min-height: 52px;
+  border-radius: 20px;
+  font-size: 1rem;
+}
+
+.attend__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 60px;
+  border-radius: var(--radius-lg);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.attend__action.btn--secondary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 2px rgba(15, 21, 34, 0.05);
+}
+
+/* --- Result frames ------------------------------------------------------- */
+.attend__frame {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.attend__frame .disc {
+  --disc-size: clamp(150px, 39vw, 184px);
+  margin: 6px 0 18px;
+}
+
+.attend__frame-title {
+  font-size: clamp(1.875rem, 7.9vw, 2.125rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  max-width: 17ch;
+}
+
+.attend__frame-body {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 34ch;
+}
+
+.attend__frame-meta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* --- Ticket -------------------------------------------------------------- */
+.attend__ticket {
+  margin-top: 2px;
+}
+
+.attend__ticket .ticket__head {
+  padding-top: 30px;
+}
+
+.attend__ticket-disc {
+  --disc-size: 190px;
+  margin-bottom: 16px;
+}
+
+.attend__ticket-disc .disc__core .icon {
+  width: 38px;
+  height: 38px;
+}
+
+.attend__ticket .ticket__title {
+  font-size: clamp(1.625rem, 6.9vw, 2rem);
+  max-width: 22ch;
+}
+
+.attend__ticket .ticket__body {
+  gap: 16px;
+}
+
+.attend__ticket .ticket__row {
+  display: grid;
+  grid-template-columns: minmax(76px, 1fr) 1.4fr;
+  gap: 16px;
+}
+
+.attend__ticket .ticket__value {
+  text-align: left;
+}
+
+.attend__ticket .ticket__chip {
+  margin-top: 6px;
+}
+
+.attend__ticket .ticket__chip--neutral {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.attend__skeleton {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+/* --- Compact header once a result is shown ------------------------------- */
+.attend.is-result .attend__header {
+  padding-bottom: 8px;
+}
+
+.attend.is-result .attend__main {
+  padding-top: 10px;
+}
+
+@media (min-width: 560px) {
+  .attend__main {
+    padding-top: 34px;
+  }
+
+  .attend__footer {
+    position: sticky;
+    padding-bottom: 28px;
+    background: transparent;
+  }
+
+  .attend__main {
+    padding-bottom: 36px;
+  }
+}
+
+@media (max-height: 820px) {
+  .attend__ticket .ticket__head {
+    padding-top: 20px;
+    padding-bottom: 12px;
+  }
+
+  .attend__ticket-disc {
+    --disc-size: 148px;
+    margin-bottom: 10px;
+  }
+
+  .attend__ticket .ticket__title {
+    font-size: clamp(1.4rem, 6vw, 1.75rem);
+  }
+
+  .attend__ticket .ticket__body {
+    padding: 16px 20px 18px;
+    gap: 12px;
+  }
+
+  .attend__ticket .ticket__chip {
+    margin-top: 2px;
+  }
+}
+
+@media (max-height: 700px) {
+  .attend__header {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .attend__identity {
+    margin-top: 12px;
+  }
+
+  .attend__main {
+    padding-top: 18px;
+  }
+
+  .attend__code {
+    margin-top: 20px;
+  }
+}

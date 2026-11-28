@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1220" />
+    <title>Sign in · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/auth.css" />
+    <script type="module" src="/static/pages/js/login.js"></script>
+  </head>
+  <body class="auth" data-theme="dark">
+    <a class="visually-hidden" href="#login-form">Skip to sign in</a>
+    <div class="auth__bg" aria-hidden="true"></div>
+    <main class="auth__shell">
+      <section class="auth__hero" aria-label="ClassLock">
+        <a class="logo logo--on-dark" href="/login" aria-label="ClassLock">
+          <svg class="logo__mark" aria-hidden="true" focusable="false">
+            <use href="/static/shared/icons.svg#i-logo"></use>
+          </svg>
+          <span class="logo__word">ClassLock</span>
+        </a>
+        <div class="auth__brand">
+          <h1 class="auth__wordmark">ClassLock</h1>
+          <p class="auth__tagline">Presence before permission.</p>
+          <p class="auth__support">
+            Attendance that only works from inside the classroom network.
+          </p>
+          <p class="auth__meta">Classroom Wi-Fi only · Works offline</p>
+        </div>
+      </section>
+
+      <section class="auth__panel" aria-label="Sign in">
+        <div class="auth__card">
+          <h2 class="auth__title">Sign in</h2>
+          <p class="auth__subtitle" id="login-subtitle">Use your school email, or your matric number.</p>
+          <div class="auth__notice" id="notice" hidden></div>
+          <div class="auth__notice" id="alert" hidden></div>
+
+          <form class="auth__form" id="login-form" method="post" action="/login">
+            <div class="field" id="identifier-field">
+              <label class="field__label" for="identifier">Email or matric number</label>
+              <div class="input-group">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/static/shared/icons.svg#i-user"></use>
+                </svg>
+                <input
+                  class="input"
+                  id="identifier"
+                  name="identifier"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="you@school.edu or 21/0123"
+                  spellcheck="false"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field" id="password-field">
+              <label class="field__label" for="password">Password</label>
+              <div class="input-group input-group--trailing">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/static/shared/icons.svg#i-lock"></use>
+                </svg>
+                <input
+                  class="input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Your password"
+                  required
+                />
+                <button
+                  class="input-group__action"
+                  id="toggle-password"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Show password"
+                  aria-controls="password"
+                >
+                  <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                    <use href="/static/shared/icons.svg#i-eye"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn--primary btn--block" id="login-submit" type="submit">
+              Sign in
+            </button>
+          </form>
+
+          <p class="auth__switch">
+            New here? <a href="/register" id="register-link">Create an account</a>
+          </p>
+          <p class="auth__footnote">
+            You need to be on the classroom Wi-Fi to mark attendance.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

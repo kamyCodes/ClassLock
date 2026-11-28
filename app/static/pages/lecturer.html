@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1422" />
+    <title>Dashboard · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/lecturer.css" />
+    <script type="module" src="/static/pages/js/lecturer.js"></script>
+  </head>
+  <body class="lec">
+    <a class="visually-hidden" href="#lec-main">Skip to content</a>
+    <div class="lec__shell">
+      <aside class="lec__sidebar">
+        <a class="logo logo--on-dark lec__logo" href="/lecturer" aria-label="ClassLock dashboard">
+          <svg class="logo__mark" aria-hidden="true" focusable="false">
+            <use href="/static/shared/icons.svg#i-logo"></use>
+          </svg>
+          <span class="logo__word">ClassLock</span>
+        </a>
+        <nav class="lec__nav" aria-label="Main">
+          <a class="lec__nav-item is-active" href="/lecturer" aria-current="page">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/static/shared/icons.svg#i-dashboard"></use>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="lec__nav-item" href="/lecturer/course">
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/static/shared/icons.svg#i-book"></use>
+            </svg>
+            <span>Courses</span>
+          </a>
+        </nav>
+        <div class="lec__account">
+          <button
+            class="lec__account-chip"
+            id="account-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="account-menu"
+            aria-haspopup="true"
+          >
+            <span class="avatar avatar--dark" id="account-avatar" aria-hidden="true">CO</span>
+            <span class="meta">
+              <span class="lec__account-name" id="account-name">Lecturer</span>
+              <span class="lec__account-role">Lecturer</span>
+            </span>
+          </button>
+          <div class="lec__account-menu" id="account-menu" hidden>
+            <button type="button" id="sign-out">
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                <use href="/static/shared/icons.svg#i-log-out"></use>
+              </svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lec__content">
+        <main class="lec__main" id="lec-main">
+          <div class="lec__head">
+            <h1 class="lec__greeting" id="greeting">Good morning</h1>
+            <p class="lec__date" id="today">—</p>
+          </div>
+
+          <div class="lec__alert" id="alert" hidden></div>
+          <div id="open-banner"></div>
+
+          <section class="start-card" aria-labelledby="start-title">
+            <div>
+              <h2 class="start-card__title" id="start-title">Start attendance</h2>
+              <span class="start-card__label" id="course-label">Course</span>
+              <div class="start-card__courses" id="course-choices" role="group" aria-labelledby="course-label"></div>
+            </div>
+            <div class="start-card__right">
+              <span class="start-card__label" id="duration-label">Duration (minutes)</span>
+              <div class="segmented segmented--dark" id="duration-segmented" role="group" aria-labelledby="duration-label">
+                <button class="segmented__option" type="button" data-minutes="5" aria-pressed="false">5</button>
+                <button class="segmented__option is-active" type="button" data-minutes="10" aria-pressed="true">10</button>
+                <button class="segmented__option" type="button" data-minutes="15" aria-pressed="false">15</button>
+                <button class="segmented__option" type="button" data-minutes="custom" aria-pressed="false">Custom</button>
+              </div>
+              <div class="start-card__custom" id="custom-wrap" hidden>
+                <label class="visually-hidden" for="custom-minutes">Custom minutes</label>
+                <input
+                  class="input"
+                  id="custom-minutes"
+                  type="number"
+                  min="1"
+                  max="180"
+                  inputmode="numeric"
+                  placeholder="20"
+                />
+              </div>
+              <button class="btn btn--primary start-card__cta" id="start-button" type="button">Start attendance</button>
+            </div>
+          </section>
+
+          <div class="lec__grid">
+            <section class="recent" aria-labelledby="recent-title">
+              <div class="recent__head">
+                <h2 class="recent__title" id="recent-title">Recent sessions</h2>
+              </div>
+              <div class="session-table" id="recent-list"></div>
+            </section>
+
+            <aside class="lec__stats" aria-label="Attendance statistics">
+              <div class="stat">
+                <span class="stat__label">Sessions this week</span>
+                <span class="stat__value" id="stat-sessions">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Average attendance</span>
+                <span class="stat__value" id="stat-average">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat__label">Enrolled students</span>
+                <span class="stat__value" id="stat-enrolled">—</span>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

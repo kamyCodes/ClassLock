@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F8FB" />
+    <title>My attendance · ClassLock</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/shared/css/tokens.css" />
+    <link rel="stylesheet" href="/static/shared/css/components.css" />
+    <link rel="stylesheet" href="/static/pages/css/student.css" />
+    <script type="module" src="/static/pages/js/student.js"></script>
+  </head>
+  <body class="stu">
+    <a class="visually-hidden" href="#student-main">Skip to content</a>
+    <header class="stu__header">
+      <div class="stu__header-inner">
+        <a class="logo logo--sm" href="/student" aria-label="ClassLock">
+          <svg class="logo__mark" aria-hidden="true" focusable="false">
+            <use href="/static/shared/icons.svg#i-logo"></use>
+          </svg>
+          <span class="logo__word">ClassLock</span>
+        </a>
+        <div class="stu__account">
+          <button
+            class="stu__account-button"
+            id="account-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="account-menu"
+            aria-haspopup="true"
+          >
+            <span class="avatar avatar--sm" id="account-avatar" aria-hidden="true">AO</span>
+            <span class="stu__account-name" id="account-first-name">Account</span>
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+              <use href="/static/shared/icons.svg#i-chevron-down"></use>
+            </svg>
+          </button>
+          <div class="stu__menu" id="account-menu" hidden>
+            <div class="stu__menu-head">
+              <div class="stu__menu-name" id="menu-name">—</div>
+              <div class="stu__menu-meta" id="menu-matric"></div>
+            </div>
+            <button type="button" id="sign-out">
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false">
+                <use href="/static/shared/icons.svg#i-log-out"></use>
+              </svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stu__main" id="student-main">
+      <div id="greeting">
+        <h1 class="stu__greeting" id="greeting-text">Your attendance</h1>
+        <p class="stu__date" id="today">—</p>
+      </div>
+
+      <div class="stu__alert" id="alert" hidden></div>
+
+      <div class="stu__tabs">
+        <div class="segmented" role="tablist" aria-label="Attendance views">
+          <button
+            class="segmented__option is-active"
+            id="tab-courses"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-courses"
+            data-tab="courses"
+          >
+            Courses
+          </button>
+          <button
+            class="segmented__option"
+            id="tab-history"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-history"
+            data-tab="history"
+          >
+            History
+          </button>
+        </div>
+      </div>
+
+      <section class="stu__panel" id="panel-courses" role="tabpanel" aria-labelledby="tab-courses"></section>
+      <section class="stu__panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden></section>
+    </main>
+  </body>
+</html>
