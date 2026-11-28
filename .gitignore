@@ -14,3 +14,11 @@ qa/
 SECURITY.md
 UI_DECISIONS.md
 designs/
+.venv/
+venv/
+dist/
+build/
+.env
+*.db
+*.db-wal
+*.db-shm
