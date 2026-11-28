@@ -9,3 +9,8 @@ app/classlock.db-shm
 .preview/
 qa/
 *.log
+
+# Local-only docs and design assets, not published
+SECURITY.md
+UI_DECISIONS.md
+designs/
