@@ -22,3 +22,7 @@ build/
 *.db
 *.db-wal
 *.db-shm
+HARDENING_REPORT.md
+DESIGN_MAP.md
+node_modules/
+qa/
